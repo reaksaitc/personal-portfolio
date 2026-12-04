@@ -1,0 +1,57 @@
+export const SKILL_DATA = [
+  {
+    group: 'Frontend',
+    names: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'Vue.js', 'Next.js', 'React', 'TanStack Query', 'Tailwind CSS', 'shadcn/ui'],
+    icons: [
+      'html5/html5-original',
+      'css3/css3-original',
+      'javascript/javascript-original',
+      'typescript/typescript-original',
+      'vuejs/vuejs-original',
+      'nextjs/nextjs-original',
+      'react/react-original',
+      'react/react-original',
+      'tailwindcss/tailwindcss-original',
+      '',
+    ],
+  },
+  {
+    group: 'Backend',
+    names: ['NestJS', 'TypeORM', 'Java (OOP)', 'Spring Boot', 'Laravel', 'REST APIs', 'JWT', 'Socket.IO'],
+    icons: [
+      'nestjs/nestjs-original',
+      'typeorm/typeorm-original',
+      'java/java-original',
+      'spring/spring-original',
+      'laravel/laravel-original',
+      '',
+      '',
+      'socketio/socketio-original',
+    ],
+  },
+  {
+    group: 'Databases & Storage',
+    names: ['PostgreSQL', 'MySQL', 'MongoDB', 'MinIO'],
+    icons: ['postgresql/postgresql-original', 'mysql/mysql-original', 'mongodb/mongodb-original', ''],
+  },
+  {
+    group: 'Tools',
+    names: ['Git', 'GitHub', 'Swagger', 'Postman', 'Docker', 'Jenkins', 'Ansible', 'Jest', 'Vitest'],
+    icons: [
+      'git/git-original',
+      'github/github-original',
+      'swagger/swagger-original',
+      'postman/postman-original',
+      'docker/docker-original',
+      'jenkins/jenkins-original',
+      'ansible/ansible-original',
+      'jest/jest-plain',
+      'vitest/vitest-original',
+    ],
+  },
+  {
+    group: 'Other Skills',
+    names: ['CapCut'],
+    icons: [''],
+  },
+];
