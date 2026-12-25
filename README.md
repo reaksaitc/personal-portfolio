@@ -4,6 +4,16 @@ A personal portfolio showcasing my academic background, technical ecosystem, res
 
 Built with **Next.js, React, TypeScript, and Tailwind CSS**.
 
+## 🌐 Live Demo
+
+Explore my personal portfolio, featuring my education, professional experience, technical skills, and projects in Data Science, Artificial Intelligence, and Machine Learning.
+
+[![Live Portfolio](https://img.shields.io/badge/Live-Portfolio-6366F1?style=for-the-badge&logo=vercel&logoColor=white)](https://din-reaksa-portfolio.vercel.app)
+
+**Website:** [din-reaksa-portfolio.vercel.app](https://din-reaksa-portfolio.vercel.app)
+
+**Hosting:** Vercel | **Framework:** Next.js | **Deployment:** GitHub CI/CD
+
 ## Overview
 
 This portfolio contains seven main sections:
