@@ -1,65 +1,158 @@
-# Portfolio — local preparation
+# DIN REAKSA — Personal Portfolio
 
-This working copy was obtained from Din-Rasy's `portfolio_V2` template. Its original identity, styling, copyright notice, and interactive features remain in place during Phase 0. Template reuse permission still needs confirmation; no template license was found locally.
+A personal portfolio showcasing my academic background, technical ecosystem, research experience, and selected Data Science projects.
 
-Read the [Phase 0 inspection and preparation report](docs/phase-0-preparation.md) for architecture, validation results, known issues, backup details, and the completed independent local Git setup.
+Built with **Next.js, React, TypeScript, and Tailwind CSS**.
 
-From PowerShell in `D:\personal_portfolio`:
+## Overview
 
-```powershell
-npm.cmd ci --cache .npm-cache
-npm.cmd run dev -- --hostname 127.0.0.1
+This portfolio contains seven main sections:
+
+- Home
+- About
+- Technical Skills
+- Experience & Research
+- Selected Projects
+- Education
+- Contact
+
+### Key Features
+
+- Responsive portfolio interface.
+- White/violet light theme and navy/violet dark theme.
+- Interactive mouse-following grid background.
+- Animated, open-center Technology Galaxy.
+- Expandable project and experience details.
+- Downloadable CV.
+- Contact draft preparation and copy functionality.
+
+The contact form prepares a message draft; it does not directly deliver emails.
+
+## Selected Academic Projects
+
+Only three selected projects are featured.
+
+| Project | Status | Description |
+|---|---|---|
+| Vehicle Classification & License Plate Recognition | Ongoing Research | Collaborative GTI research involving pipeline integration, classifier updates, and Streamlit model verification. |
+| HR Analytics Dashboard | Completed | Power BI case study covering Power Query data preparation, DAX measures, and interactive workforce reporting. |
+| Khmer Education Policy Question Answering with RAG | In Progress | Collaborative project involving PDF/OCR processing, lexical retrieval, experimental cited local-LLM answers, and planned hybrid retrieval improvements. |
+
+Project descriptions and links are maintained in `src/data/projects.ts`.
+
+The RAG project distinguishes implemented functionality, experimental work, and planned components. Its pilot evaluation should not be interpreted as a general accuracy benchmark.
+
+## Technical Ecosystem
+
+The portfolio maintains six technical skill categories and 19 technologies.
+
+Technical information is maintained in:
+
+- `src/data/technologies.ts`
+- `docs/technical-skills-evidence-audit.md`
+
+The portfolio's technical ecosystem is maintained independently of the CV. Technology listings do not imply identical proficiency levels across all technologies.
+
+## Technology Stack
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- HTML and CSS
+- Node.js tooling
+
+## Project Structure
+
+```text
+personal_portfolio/
+├── public/
+│   ├── icons/
+│   ├── profile.png
+│   └── cv.pdf
+│
+├── src/
+│   ├── app/
+│   ├── components/
+│   │   ├── layout/
+│   │   └── sections/
+│   ├── data/
+│   └── lib/
+│
+├── docs/
+│   ├── previews/
+│   ├── technical-skills-evidence-audit.md
+│   └── technology-galaxy-open-center.md
+│
+├── scripts/
+├── tests/
+│
+├── package.json
+├── package-lock.json
+├── next.config.ts
+└── tsconfig.json
 ```
-
-Open http://127.0.0.1:3000. Stop the server with **Ctrl+C** in its terminal. If asked `Terminate batch job (Y/N)?`, enter `Y`. The `.cmd` suffix avoids the machine's PowerShell script execution restriction without changing execution policy.
-
-```powershell
-npm.cmd run lint
-npm.cmd run typecheck
-npm.cmd run build
-npm.cmd run start -- --hostname 127.0.0.1
-```
-
-Run `start` only after a successful build, and stop any other server using port 3000 first. Use `--port 3001` after `--` when a different port is needed. No environment variables or external services are required for the current application. The contact form prepares drafts only.
-
-No repository creation, pushing, hosting configuration, or deployment is part of Phase 0. The original scaffold instructions below are preserved for provenance; their deployment suggestions are outside the current scope. The current entry point is `src/app/page.tsx`, and the application uses system fonts rather than `next/font`.
-
-## Original template README (preserved)
-
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
 
-First, run the development server:
+### Requirements
+
+- Node.js
+- npm
+
+### Installation
+
+Clone the repository and install dependencies:
+
+```bash
+npm install
+```
+
+On Windows, if PowerShell blocks the npm script, use:
+
+```bash
+npm.cmd install
+```
+
+### Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 to preview the portfolio.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+On Windows, use `npm.cmd run dev` if required.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Quality Checks
 
-## Learn More
+Run the following commands before accepting changes:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+npm run typecheck
+node --test tests/*.test.mjs
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+On Windows, prefix npm commands with `npm.cmd` if necessary.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Production Preview
 
-## Deploy on Vercel
+After a successful build:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run start
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# portfolio_V2
+## Assets and Attribution
+
+- The approved CV is maintained at `public/cv.pdf`.
+- Technology icon attribution is documented in `public/icons/technologies/ATTRIBUTION.md`.
+- The original portfolio template attribution is retained in the website footer.
+
+The portfolio was adapted from Din-Rasy's `portfolio_V2` template. Template reuse permissions should be confirmed before redistribution.
+
+## Notes
+
+Project descriptions reflect documented implementation and contribution evidence. Collaborative work is not presented as exclusively individual authorship.

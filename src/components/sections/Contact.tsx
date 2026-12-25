@@ -1,67 +1,26 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { CONTACT_CHANNELS } from '@/data/social';
 
 export default function Contact() {
   const part8Ref = useRef<HTMLDivElement | null>(null);
-  const formRef = useRef<HTMLFormElement | null>(null);
-  const [msgLength, setMsgLength] = useState(0);
-  const [statusText, setStatusText] = useState('// Preview mode — email delivery is not connected.');
-  const [statusState, setStatusState] = useState('');
-  const [draftContent, setDraftContent] = useState('');
-  const [draftHidden, setDraftHidden] = useState(true);
 
   useEffect(() => {
     const part8 = part8Ref.current;
     if (!part8) return;
-    const editor = part8.querySelector<HTMLElement>('.contact-editor');
-    if (!editor) return;
+    const section = part8.querySelector<HTMLElement>('.contact');
+    if (!section) return;
 
     const onPointerMove = (e: PointerEvent) => {
-      const r = editor.getBoundingClientRect();
-      (editor as HTMLElement).style.setProperty('--mx', `${e.clientX - r.left}px`);
-      (editor as HTMLElement).style.setProperty('--my', `${e.clientY - r.top}px`);
+      const r = section.getBoundingClientRect();
+      section.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      section.style.setProperty('--my', `${e.clientY - r.top}px`);
     };
 
-    editor.addEventListener('pointermove', onPointerMove);
-    return () => editor.removeEventListener('pointermove', onPointerMove);
+    section.addEventListener('pointermove', onPointerMove);
+    return () => section.removeEventListener('pointermove', onPointerMove);
   }, []);
-
-  const getDraft = () => {
-    if (!formRef.current) return '';
-    const f = new FormData(formRef.current);
-    return `From: ${f.get('name')} <${f.get('email')}>\nSubject: ${f.get('subject')}\n\n${f.get('message')}`;
-  };
-
-  const report = (text: string, state = '') => {
-    setStatusText('// ' + text);
-    setStatusState(state);
-  };
-
-  const prepare = () => {
-    if (!formRef.current?.reportValidity()) return false;
-    setDraftContent(getDraft());
-    setDraftHidden(false);
-    return true;
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (prepare()) {
-      report('Draft prepared. Review or copy it. Nothing has been sent.', 'ready');
-    }
-  };
-
-  const handleCopy = async () => {
-    if (!prepare()) return;
-    try {
-      await navigator.clipboard.writeText(getDraft());
-      report('Draft copied to clipboard. Nothing has been sent.', 'ready');
-    } catch {
-      report('Clipboard unavailable. Draft selected; press Ctrl+C or Cmd+C.', 'error');
-    }
-  };
 
   return (
     <div className="portfolio-part" id="part-8" ref={part8Ref}>
@@ -74,15 +33,15 @@ export default function Contact() {
               Get in <span className="contact-accent">Touch.</span>
             </h2>
           </div>
-          <div className="contact-grid">
-            <div className="contact-copy contact-reveal">
+          <div className="contact-single-column">
+            <div className="contact-copy contact-reveal" style={{ maxWidth: '720px', margin: '0 auto' }}>
               <div className="contact-mono">[ OPEN TO OPPORTUNITIES ]</div>
               <h3>
                 Let&apos;s build something <span className="contact-accent">meaningful.</span>
               </h3>
               <p>
-                I am interested in full-stack software engineering and DevOps opportunities. Let’s
-                connect and discuss real-world products, collaborations and technical projects.
+                I welcome conversations about data science, analytics, artificial intelligence,
+                interdisciplinary research, and engineering opportunities.
               </p>
               <div className="contact-channels">
                 {CONTACT_CHANNELS.map((ch) => {
@@ -146,18 +105,16 @@ export default function Contact() {
                       </a>
                     );
                   }
-                  if (ch.type === 'telegram') {
+                  if (ch.type === 'phone') {
                     return (
-                      <a
-                        className="contact-channel"
-                        href={ch.href}
-                        key={ch.type}
-                        rel="noopener noreferrer"
-                        target="_blank"
-                      >
+                      <a className="contact-channel" href={ch.href} key={ch.type}>
                         <span aria-hidden="true" className="channel-icon">
-                          <svg viewBox="0 0 24 24">
-                            <path d="M21.8 3.1 2.9 10.4c-1.3.5-1.3 1.3-.2 1.6l4.8 1.5 1.9 5.8c.2.6.1.8.8.8.5 0 .8-.2 1-.5l2.3-2.3 4.9 3.6c.9.5 1.5.2 1.7-.9l3.2-15.2c.3-1.3-.5-1.9-1.5-1.7ZM8.4 13.2l10.9-6.9c.6-.4 1.2-.2.7.2l-9 8.2-.4 4.2-2.2-5.7Z" />
+                          <svg
+                            fill="none"
+                            style={{ fill: 'none', stroke: 'currentColor', strokeWidth: 1.7 }}
+                            viewBox="0 0 24 24"
+                          >
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                           </svg>
                         </span>
                         <span>
@@ -194,104 +151,6 @@ export default function Contact() {
                   );
                 })}
               </div>
-            </div>
-            <div className="contact-editor contact-reveal">
-              <div className="contact-bar">
-                <span className="contact-dot" style={{ background: '#ff5f57' }} />
-                <span className="contact-dot" style={{ background: '#febc2e' }} />
-                <span className="contact-dot" style={{ background: '#28c840' }} />
-                <span className="contact-file">contact.js</span>
-                <span className="contact-bar-status">DRAFT MODE</span>
-              </div>
-              <form
-                className="contact-form"
-                id="contact-form"
-                ref={formRef}
-                onSubmit={handleSubmit}
-                onInput={(e) => {
-                  const target = e.target;
-                  if (target instanceof HTMLTextAreaElement && target.id === 'contact-message') {
-                    setMsgLength(target.value.length);
-                  }
-                  setDraftHidden(true);
-                  report('Draft updated. Ready to prepare.');
-                }}
-              >
-                <div className="contact-mono">
-                  {'// Initialize a conversation '}
-                  <span className="contact-cursor" />
-                </div>
-                <div className="contact-field">
-                  <label htmlFor="contact-name">name</label>
-                  <input
-                    autoComplete="name"
-                    id="contact-name"
-                    maxLength={100}
-                    name="name"
-                    placeholder="Your name"
-                    required
-                  />
-                </div>
-                <div className="contact-field">
-                  <label htmlFor="contact-email">email</label>
-                  <input
-                    autoComplete="email"
-                    id="contact-email"
-                    maxLength={254}
-                    name="email"
-                    placeholder="you@example.com"
-                    required
-                    type="email"
-                  />
-                </div>
-                <div className="contact-field">
-                  <label htmlFor="contact-subject">subject</label>
-                  <input
-                    id="contact-subject"
-                    maxLength={150}
-                    name="subject"
-                    placeholder="What would you like to discuss?"
-                    required
-                  />
-                </div>
-                <div className="contact-field">
-                  <label htmlFor="contact-message">message</label>
-                  <textarea
-                    id="contact-message"
-                    maxLength={3000}
-                    name="message"
-                    placeholder="Tell me about your idea..."
-                    required
-                  />
-                  <div className="message-meta">
-                    <span>Message</span>
-                    <span id="contact-count">{msgLength} / 3000</span>
-                  </div>
-                </div>
-                <div className="contact-actions">
-                  <button type="submit">Prepare message ↗</button>
-                  <button className="secondary" id="contact-copy" type="button" onClick={handleCopy}>
-                    Copy draft
-                  </button>
-                </div>
-                <pre
-                  className="contact-draft"
-                  hidden={draftHidden}
-                  id="contact-draft"
-                  tabIndex={0}
-                >
-                  {draftContent}
-                </pre>
-                <p
-                  aria-live="polite"
-                  className="contact-status"
-                  data-state={statusState}
-                  id="contact-status"
-                  role="status"
-                >
-                  {statusText}
-                </p>
-              </form>
             </div>
           </div>
         </div>

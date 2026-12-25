@@ -88,6 +88,8 @@ export default function PortfolioPage() {
   return (
     <>
       <Navbar />
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <main id="main-content" tabIndex={-1}>
       <Home />
       <About />
       <Skills />
@@ -95,6 +97,7 @@ export default function PortfolioPage() {
       <Projects />
       <Education />
       <Contact />
+      </main>
       <Footer />
     </>
   );

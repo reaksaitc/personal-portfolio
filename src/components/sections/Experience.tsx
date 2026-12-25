@@ -49,11 +49,11 @@ export default function Experience() {
           <div className="mono">{/* 05 — Professional journey */}</div>
           <div className="heading">
             <h2 id="experience-title">
-              Work <span className="accent">Experience</span>
+              Relevant <span className="accent">Experience</span>
             </h2>
           </div>
           <p className="lead">
-            Hands-on full-stack engineering experience, creative work and customer service.
+            Connecting software development with interdisciplinary research at ITC.
           </p>
           {EXPERIENCE_ENTRIES.map((exp) => {
             const isOpen = !!openExp[exp.id];

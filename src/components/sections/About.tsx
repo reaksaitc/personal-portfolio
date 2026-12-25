@@ -1,11 +1,26 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { PROFILE } from '@/data/profile';
 
 export default function About() {
+  const [photoSrc, setPhotoSrc] = useState<string>(PROFILE.portraitSrc);
+  const [tilePhotoSrc, setTilePhotoSrc] = useState<string>(PROFILE.portraitSrc);
+  const [isSwitching, setIsSwitching] = useState<boolean>(false);
   const part3Ref = useRef<HTMLDivElement | null>(null);
   const portraitFrameRef = useRef<HTMLElement | null>(null);
   const portraitPhotoRef = useRef<HTMLDivElement | null>(null);
+
+  const handleSwitchPhoto = () => {
+    if (isSwitching) return;
+    const nextSrc = photoSrc === PROFILE.portraitSrc ? '/profile-alt.png' : PROFILE.portraitSrc;
+    setTilePhotoSrc(photoSrc);
+    setIsSwitching(true);
+    setPhotoSrc(nextSrc);
+    setTimeout(() => {
+      setIsSwitching(false);
+    }, 750);
+  };
 
   useEffect(() => {
     const part3 = part3Ref.current;
@@ -31,7 +46,7 @@ export default function About() {
     const frame = portraitFrameRef.current;
     const photo = portraitPhotoRef.current;
     const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse' || !frame || !photo) return;
+      if (e.pointerType !== 'mouse' || !frame || !photo || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const r = frame.getBoundingClientRect();
       photo.style.setProperty('--rx', `${(0.5 - (e.clientY - r.top) / r.height) * 6}deg`);
       photo.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 8}deg`);
@@ -68,37 +83,70 @@ export default function About() {
               <span aria-hidden="true" className="portrait-index">
                 FIG. 01 / PROFILE
               </span>
-              <div className="photo" ref={portraitPhotoRef}>
+              <div
+                className={`photo ${isSwitching ? 'is-switching' : ''}`}
+                ref={portraitPhotoRef}
+                onClick={handleSwitchPhoto}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleSwitchPhoto();
+                  }
+                }}
+                aria-label="Switch profile photo"
+                title="Click to switch profile"
+              >
+                <div aria-hidden="true" className="cyber-scan-overlay" />
+                <div aria-hidden="true" className="mosaic-grid">
+                  {Array.from({ length: 36 }).map((_, i) => {
+                    const row = Math.floor(i / 6);
+                    const col = i % 6;
+                    return (
+                      <div
+                        key={i}
+                        className="mosaic-tile"
+                        style={
+                          {
+                            '--tile-row': row,
+                            '--tile-col': col,
+                            backgroundImage: `url(${tilePhotoSrc})`,
+                            backgroundSize: '600% 600%',
+                            backgroundPosition: `${(col / 5) * 100}% ${(row / 5) * 100}%`,
+                            animationDelay: `${(5 - col) * 0.03 + row * 0.01}s`,
+                          } as React.CSSProperties
+                        }
+                      />
+                    );
+                  })}
+                </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  alt="DIN Rasy profile photo"
+                  alt={`${PROFILE.name} portrait`}
                   id="portrait"
-                  src="/profile.jpg"
+                  src={photoSrc}
                 />
               </div>
               <figcaption className="photo-caption">
-                <span className="mono">[ DIN RASY / PROFILE ]</span>
+                <span className="mono">[ {PROFILE.name} / PROFILE ]</span>
+                <span className="mono photo-tooltip">[ Click to switch profile ]</span>
               </figcaption>
             </figure>
             <div className="details reveal">
               <h3 className="intro">
-                Engineering ideas into <span className="accent">real-world solutions.</span>
+                Exploring data. <span className="accent">Understanding the world.</span>
               </h3>
               <p className="bio">
-                I am a fifth-year Information and Communication Engineering student at the
-                Institute of Technology of Cambodia (ITC), with hands-on full-stack experience
-                from a 13-week internship at SAAT R&amp;D Center.
+                {PROFILE.about}
               </p>
               <p className="bio">
-                I built Admin APIs using NestJS, TypeORM and PostgreSQL, and an Admin Back-Office
-                using Next.js and React for a bilingual content management platform. I focus on
-                secure, reliable and well-documented software and want to keep growing through
-                real-world products.
+                {PROFILE.approach}
               </p>
               <dl className="facts">
                 <div className="fact">
                   <dt>01 / Education</dt>
-                  <dd>ITC · GIC · Year 5</dd>
+                  <dd>ITC · AMS · Final year</dd>
                 </div>
                 <div className="fact">
                   <dt>02 / Location</dt>
@@ -106,19 +154,19 @@ export default function About() {
                 </div>
                 <div className="fact">
                   <dt>03 / Focus</dt>
-                  <dd>Full-Stack Development</dd>
+                  <dd>Data Science &amp; Statistics</dd>
                 </div>
                 <div className="fact">
                   <dt>04 / Interests</dt>
-                  <dd>DevOps &amp; Software Quality</dd>
+                  <dd>Artificial Intelligence &amp; Analytics</dd>
                 </div>
               </dl>
               <p className="research-label">Areas of interest</p>
               <div aria-label="Research interests" className="interests">
-                <span className="tag">Full-Stack Development</span>
-                <span className="tag">API Engineering</span>
-                <span className="tag">DevOps</span>
-                <span className="tag">Software Security</span>
+                <span className="tag">Statistical Thinking</span>
+                <span className="tag">Computer Vision</span>
+                <span className="tag">Data Engineering</span>
+                <span className="tag">Data Visualization</span>
               </div>
             </div>
           </div>

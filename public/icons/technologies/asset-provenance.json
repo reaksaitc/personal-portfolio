@@ -1,0 +1,61 @@
+{
+  "verified": "2026-12-07",
+  "assets": [
+    {
+      "file": "excel.svg",
+      "source": "https://raw.githubusercontent.com/microsoft/PowerBI-Icons/main/SVG/Excel-Workbook.svg",
+      "author": "Microsoft / PowerBI-Icons",
+      "license": "CC BY 4.0",
+      "adaptation": "Original path retained; fill set to Excel green #107C41.",
+      "sha256": "cb6d58036346008f427a8b0ae37dded9aa581a2765150378af5bba2e5dc595b4"
+    },
+    {
+      "file": "pandas.svg",
+      "source": "https://pandas.pydata.org/static/img/pandas_mark.svg",
+      "author": "pandas / NumFOCUS",
+      "license": "BSD-3-Clause; project logo guidance",
+      "adaptation": "Unchanged official full-color mark.",
+      "sha256": "bbd01903b7c409becea0232da46bac9f257cffeb66ffc3eab30ab20162d24b23"
+    },
+    {
+      "file": "pandas-dark.svg",
+      "source": "https://pandas.pydata.org/static/img/pandas_mark_white.svg",
+      "author": "pandas / NumFOCUS",
+      "license": "BSD-3-Clause; project logo guidance",
+      "adaptation": "Unchanged official white-accent mark.",
+      "sha256": "f8981b1d0083ef4e07bd035fbfd26cfa2df0e9765bb43e9ddae3db95cd24a232"
+    },
+    {
+      "file": "github.svg",
+      "source": "https://brand.github.com/GitHub_Logos.zip",
+      "author": "GitHub, Inc.",
+      "license": "GitHub brand usage policy",
+      "adaptation": "Unchanged GitHub_Invertocat_Black.svg.",
+      "sha256": "693d7abe6f899646cc2e96856723b45e95f71885a54910b2749f6decdf7e1ee1"
+    },
+    {
+      "file": "github-dark.svg",
+      "source": "https://brand.github.com/GitHub_Logos.zip",
+      "author": "GitHub, Inc.",
+      "license": "GitHub brand usage policy",
+      "adaptation": "Unchanged GitHub_Invertocat_White.svg.",
+      "sha256": "ccd84c89b1056345608fc3489357f8acc7397e49a3cdc2d418b6c8016911d47b"
+    },
+    {
+      "file": "power-bi.svg",
+      "source": "https://download.microsoft.com/download/e/f/4/ef434e60-8cdc-4dd1-9d9f-e58670e57ec1/Power_Platform_scalable.zip",
+      "author": "Microsoft",
+      "license": "Power Platform icon terms",
+      "adaptation": "Unchanged and reverified byte-for-byte.",
+      "sha256": "75b2e20358ee63155f17a9bc1bf3e4fec0ed659f0c8d1e0400dbe8011a7586e2"
+    },
+    {
+      "file": "keras.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/keras/keras-original.svg",
+      "author": "Devicon / Keras",
+      "license": "MIT; trademark rights retained",
+      "adaptation": "Unchanged and reverified byte-for-byte.",
+      "sha256": "ed3a03bc9566c9cb38aed58ab404ad706de31a941a17c32dc71ea70fb32c2945"
+    }
+  ]
+}

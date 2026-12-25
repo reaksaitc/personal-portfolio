@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import { ROLES, PROFILE_LINES } from '@/data/profile';
+import { PROFILE, ROLES, PROFILE_LINES } from '@/data/profile';
 
 export default function Home() {
   const [typedRole, setTypedRole] = useState<string>(ROLES[0]);
@@ -70,6 +70,15 @@ export default function Home() {
         tokens.push({ el, value, row });
       });
     });
+
+    if (reducedMotion) {
+      tokens.forEach(({ el, value }) => { el.textContent = value; });
+      box.style.setProperty('--rx', '0deg');
+      box.style.setProperty('--ry', '0deg');
+      box.style.setProperty('--lift', '0px');
+      replayFnRef.current = null;
+      return;
+    }
 
     let targetX = 0;
     let targetY = 0;
@@ -180,24 +189,26 @@ export default function Home() {
           <div className="copy reveal">
             <p className="hello">Hello, I&apos;m</p>
             <h1 className="title">
-              DIN <span className="accent">RASY</span>
+              {PROFILE.familyName} <span className="accent">{PROFILE.givenName}</span>
             </h1>
             <div className="role">
-              Full-Stack Developer | Information and Communication Engineering Student{' '}
+              {PROFILE.title} | {PROFILE.academicStatus}{' '}
               <span className="typed-line" id="typedRole">
-                {typedRole}
+                {reducedMotion ? ROLES[0] : typedRole}
               </span>
             </div>
             <p className="intro">
-              I build secure, reliable and well-documented web applications, with hands-on
-              experience in full-stack development, content management platforms and DevOps
-              practices.
+              {PROFILE.summary}
             </p>
             <div className="actions">
-              <a className="btn btn-primary" download="DIN_Rasy_CV.pdf" href="/DIN_Rasy_CV.pdf">
-                Download CV
-              </a>
-              <a className="btn btn-secondary" href="#projects">
+              {PROFILE.cvHref ? (
+                <a className="btn btn-primary" download href={PROFILE.cvHref}>Download CV</a>
+              ) : (
+                <button className="btn btn-secondary" type="button" disabled title="A CV file has not been added yet.">
+                  CV unavailable
+                </button>
+              )}
+              <a className="btn btn-primary" href="#projects">
                 View Projects
               </a>
               <a className="btn btn-secondary" href="#contact">
@@ -205,9 +216,9 @@ export default function Home() {
               </a>
             </div>
             <div className="meta">
-              <div className="meta-item">Available: Feb 15, 2027</div>
-              <div className="meta-item">Phnom Penh, Cambodia</div>
-              <div className="meta-item">ITC — GIC (Year 5)</div>
+              <div className="meta-item">Final-year · Expected Jul 2027</div>
+              <div className="meta-item">{PROFILE.location}</div>
+              <div className="meta-item">ITC — AMS</div>
             </div>
           </div>
           <div
@@ -221,7 +232,7 @@ export default function Home() {
                   <span className="term-dot red" />
                   <span className="term-dot yellow" />
                   <span className="term-dot green" />
-                  <span className="term-file">profile.js</span>
+                  <span className="term-file">profile.py</span>
                   <button
                     aria-label="Replay typing"
                     className="replay-code"
@@ -236,7 +247,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="terminal-body">
-                <pre aria-label="Developer profile" className="code-block" id="codeBlock" ref={codeBlockRef} />
+                <pre aria-label="Python personal profile" className="code-block" id="codeBlock" ref={codeBlockRef} />
               </div>
             </div>
           </div>

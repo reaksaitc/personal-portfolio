@@ -27,6 +27,7 @@ export default function Education() {
           { threshold: 0.08 }
         );
         section.querySelectorAll('.edu-reveal').forEach((el) => observer.observe(el));
+        return () => observer.disconnect();
       }
     }
   }, []);
@@ -45,7 +46,7 @@ export default function Education() {
             </h2>
           </div>
           <p className="edu-lead">
-            Building a foundation in engineering, computer science and intelligent systems.
+            Building a foundation in statistics, computing, and artificial intelligence.
           </p>
           <div className="edu-grid">
             <article className="edu-profile edu-reveal">
@@ -66,10 +67,9 @@ export default function Education() {
                 <br />
                 of Cambodia <span className="edu-accent">(ITC)</span>
               </h3>
-              <p>Department of Information and Communication Engineering (GIC)</p>
+              <p>{edu.department}</p>
               <p>
-                {edu.degree} · {edu.year}. Currently in the fifth year, with a focus on
-                full-stack software development.
+                {edu.degree} · {edu.year}. {edu.summary}
               </p>
               <div className="edu-mono">Degree progression / Year 5 of 5</div>
               <div
@@ -85,50 +85,53 @@ export default function Education() {
               <div className="edu-facts">
                 <div className="edu-fact">
                   <span className="edu-mono">Program</span>
-                  <strong>Engineering · 5 years</strong>
+                  <strong>Data Science Engineering</strong>
                 </div>
                 <div className="edu-fact">
                   <span className="edu-mono">Location</span>
                   <strong>Phnom Penh, Cambodia</strong>
                 </div>
                 <div className="edu-fact">
-                  <span className="edu-mono">Current year</span>
-                  <strong>Year 5 · 2026–2027</strong>
+                  <span className="edu-mono">GPA</span>
+                  <strong>{edu.gpa}</strong>
                 </div>
                 <div className="edu-fact">
                   <span className="edu-mono">Status</span>
-                  <strong>Degree in progress</strong>
+                  <strong>Final-year engineering student</strong>
                 </div>
               </div>
             </article>
             <article className="edu-reveal" style={{ '--delay': '120ms' } as React.CSSProperties}>
-              <div className="edu-mono">Academic trajectory / 2026–2027</div>
+              <div className="edu-mono">Academic journey / 2022–2027</div>
               <div className="edu-track">
-                <div className="edu-step current" style={{ '--i': 0 } as React.CSSProperties}>
-                  <span className="edu-mono">01 / Current</span>
-                  <h4>Final academic semester</h4>
-                  <span className="edu-date">Through early February 2027</span>
-                  <p>Coursework and examinations through early February 2027.</p>
-                </div>
-                <div className="edu-step" style={{ '--i': 1 } as React.CSSProperties}>
-                  <span className="edu-mono">02 / Planned</span>
-                  <h4>Final-year internship</h4>
-                  <span className="edu-date">15 FEB — 22 MAY 2027</span>
-                  <p>Full-time internship · Provisional university schedule.</p>
-                </div>
-                <div className="edu-step" style={{ '--i': 2 } as React.CSSProperties}>
-                  <span className="edu-mono">03 / Upcoming</span>
-                  <h4>Engineering project defense</h4>
-                  <span className="edu-date">After internship · Date to be confirmed</span>
-                  <p>
-                    Present and defend the final internship or engineering project after completing the
-                    internship.
-                  </p>
-                </div>
+                {edu.highlights.map((item, index) => (
+                  <div className={`edu-step${index === 0 ? ' current' : ''}`} key={item.label} style={{ '--i': index } as React.CSSProperties}>
+                    <span className="edu-mono">{item.label}</span>
+                    <h4>{item.title}</h4>
+                    <span className="edu-date">{item.context}</span>
+                    <p>{item.description}</p>
+                  </div>
+                ))}
               </div>
+              {edu.courses && (
+                <div className="edu-courses">
+                  <div className="edu-mono">Top-tier academic coursework highlights</div>
+                  <h3>Core Coursework & Grades</h3>
+                  <div className="edu-subjects">
+                    {edu.courses.map((course) => (
+                      <div className="edu-subject" key={course.name}>
+                        <div className="course-text">
+                          <span className="edu-mono" style={{ fontSize: '11px', color: 'var(--highlight)' }}>{course.grade}</span>
+                          <span style={{ fontSize: '14px', fontWeight: 500 }}>{course.name}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </article>
           </div>
-          <p className="edu-note">{'// Academic milestones are planned, subject to university confirmation.'}</p>
+          <p className="edu-note">{'// Expected program completion: July 2027.'}</p>
         </div>
       </section>
     </div>

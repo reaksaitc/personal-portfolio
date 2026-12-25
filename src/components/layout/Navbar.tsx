@@ -2,13 +2,14 @@
 
 import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { NAV_ITEMS } from '@/data/navigation';
+import { PROFILE } from '@/data/profile';
 
 type ThemeMode = 'dark' | 'light';
 
 const subscribeToTheme = (onChange: () => void) => {
   const onStorage = (event: StorageEvent) => {
     if (event.key !== 'portfolio-theme') return;
-    document.documentElement.dataset.theme = event.newValue === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = event.newValue === 'dark' ? 'dark' : 'light';
     onChange();
   };
   window.addEventListener('storage', onStorage);
@@ -20,8 +21,8 @@ const subscribeToTheme = (onChange: () => void) => {
 };
 
 const getThemeSnapshot = (): ThemeMode =>
-  document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-const getServerThemeSnapshot = (): ThemeMode => 'dark';
+  document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+const getServerThemeSnapshot = (): ThemeMode => 'light';
 
 export default function Navbar() {
   const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getServerThemeSnapshot);
@@ -146,7 +147,7 @@ export default function Navbar() {
       <header className="navbar" ref={navbarRef}>
         <nav aria-label="Main navigation" className="nav-inner">
           <a
-            aria-label="DIN Rasy home"
+            aria-label={`${PROFILE.name} home`}
             className="brand"
             href="#home"
             onClick={() => {
@@ -155,10 +156,38 @@ export default function Navbar() {
             }}
           >
             <span aria-hidden="true" className="brand-mark">
-              &lt;/&gt;
+              <svg
+                aria-hidden="true"
+                className="brand-lamp-icon"
+                fill="none"
+                height="22"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+                width="22"
+              >
+                <g className="lamp-rays">
+                  <line x1="12" y1="1" x2="12" y2="3" />
+                  <line x1="5.5" y1="3.5" x2="7" y2="5" />
+                  <line x1="18.5" y1="3.5" x2="17" y2="5" />
+                  <line x1="3" y1="9.5" x2="5" y2="9.5" />
+                  <line x1="21" y1="9.5" x2="19" y2="9.5" />
+                </g>
+                <path
+                  className="lamp-bulb"
+                  d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1.3.5 2.6 1.5 3.5.7.7 1.3 1.5 1.5 2.5Z"
+                />
+                <path
+                  className="lamp-outline"
+                  d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1.3.5 2.6 1.5 3.5.7.7 1.3 1.5 1.5 2.5"
+                />
+                <path d="M9 18h6" />
+                <path d="M10 22h4" />
+              </svg>
             </span>
             <span>
-              DIN <strong>RASY<span className="cursor">_</span></strong>
+              {PROFILE.familyName} <strong>{PROFILE.givenName}<span className="cursor">_</span></strong>
             </span>
           </a>
 

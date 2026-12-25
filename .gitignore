@@ -63,3 +63,12 @@ Desktop.ini
 # Keep sanitized environment examples reviewable.
 !.env.example
 !.env.*.example
+
+# Local AI agent memory and development artifacts
+/memory/
+/node.exe.invalid
+
+# Internal development documentation and previews
+/docs/previews/
+/docs/technical-skills-evidence-audit.md
+/docs/technology-galaxy-open-center.md

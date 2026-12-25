@@ -1,65 +1,50 @@
-export const EXPERIENCE_ENTRIES = [
+type ExperienceEntry = {
+  id: string;
+  code: string;
+  status: string;
+  monthLabel: string;
+  year: string;
+  period: string;
+  role: string;
+  company: string;
+  projectLabel: string;
+  projectName: string;
+  summary: string;
+  metrics: { value: string; label: string }[];
+  stack: string[];
+  bullets: string[];
+};
+
+export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
   {
-    id: 'exp1-detail',
-    code: 'EXP_001',
-    status: '[ COMPLETED ]',
-    monthLabel: 'JUL — SEP',
-    year: '2026',
-    period: '01 Jul — 30 Sep',
-    role: 'Full-Stack Developer Intern',
-    company: 'SAAT R&D Center · Phnom Penh',
-    projectLabel: 'Featured contribution / Full-stack',
-    projectName: 'SAAT Water & SAAT Wash CMS Platform',
-    summary: 'Developed Admin APIs and the Admin Back-Office in a team of three interns during a 13-week internship.',
-    metrics: [
-      { value: '13', label: 'Weeks' },
-      { value: '3', label: 'Team interns' },
-      { value: '2', label: 'Brand websites' },
-    ],
-    stack: ['NestJS', 'TypeORM', 'PostgreSQL', 'Next.js', 'React', 'MinIO'],
+    id: 'reda-detail', code: 'EXP_001', status: '[ INTERNSHIP ]',
+    monthLabel: 'AUG — OCT', year: '2026', period: 'August – October 2026',
+    role: 'Backend Developer Intern',
+    company: 'Research and Data Analytics Lab (ReDA Lab) · ITC',
+    projectLabel: 'Academic systems / Software development',
+    projectName: 'Digital Teaching Evaluation System',
+    summary: 'Contributed to a digital teaching evaluation system supporting academic feedback management and the evaluation process at ITC.',
+    metrics: [],
+    stack: ['NestJS', 'PostgreSQL', 'Software Testing'],
     bullets: [
-      'Built bilingual Khmer/English section management with publishing states, transactional reordering, version history and rollback.',
-      'Implemented MinIO media library with validated uploads and protection against deleting media in use, plus per-brand site and SEO settings.',
-      'Secured the platform with JWT login, refresh-token rotation, AES-256-GCM encrypted API keys and audit logs.',
-      'Worked with Git feature branches, senior-developer pull-request reviews and Swagger endpoint documentation.',
+      'Contributed backend changes and software testing for a shared system used to collect and manage academic feedback.',
+      'Worked with the ReDA Lab team; repository history supports contributions to the NestJS API, rather than sole ownership of the application.',
     ],
   },
   {
-    id: 'exp2-detail',
-    code: 'EXP_002',
-    status: '[ ONGOING ]',
-    monthLabel: 'OCT — PRESENT',
-    year: '2025',
-    period: 'Oct 2025 – Present',
-    role: 'Video Editor',
-    company: 'Chrong Baitong / Freelance',
-    projectLabel: 'Professional contribution',
-    projectName: 'Promotional video editing',
-    summary: 'Edited promotional videos for restaurant marketing materials.',
+    id: 'gti-detail', code: 'EXP_002', status: '[ RESEARCH ]',
+    monthLabel: '2025 — 2026', year: '2025', period: '2025 – 2026',
+    role: 'Computer Vision Research Contributor',
+    company: 'Department of Transport and Infrastructure Engineering (GTI) · ITC',
+    projectLabel: 'Interdisciplinary research / Intelligent transport',
+    projectName: 'Automated Vehicle Classification & License Plate Recognition',
+    summary: 'Collaborated with faculty and students on an intelligent transport research initiative using computer vision.',
     metrics: [],
-    stack: ['CapCut', 'Visual communication'],
+    stack: ['Python', 'OpenCV', 'Streamlit', 'Model Integration'],
     bullets: [
-      'Edited promotional videos using CapCut.',
-      'Developed visual communication and content presentation skills.',
-    ],
-  },
-  {
-    id: 'exp3-detail',
-    code: 'EXP_003',
-    status: '[ COMPLETED ]',
-    monthLabel: '2024 — 2025',
-    year: '2024',
-    period: '2024 – 2025',
-    role: 'Restaurant Service Staff',
-    company: 'Chrong Baitong',
-    projectLabel: 'Professional contribution',
-    projectName: 'Customer service',
-    summary: 'Provided customer service, handled orders and maintained a clean and organized workspace.',
-    metrics: [],
-    stack: ['Teamwork', 'Time management'],
-    bullets: [
-      'Handled customer orders and maintained an organized workspace.',
-      'Developed teamwork and time management in a fast-paced environment.',
+      'Collaborated with faculty and students in the Department of Transport and Infrastructure Engineering.',
+      'Contributed to a computer vision pipeline for vehicle classification and license plate recognition in the CCTV research context.',
+      'Integrated classifier updates and model verification into the image-testing interface; see the selected transport project for implementation details.',
     ],
   },
 ];
